@@ -1,0 +1,24 @@
+.camera-info {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: #999999;
+  font-family: monospace;
+  font-size: 12px;
+  background-color: #1e1e1e;
+  padding-inline: 7px;
+  padding-top: 2px;
+  border-radius: 7px 0px 0px 1px;
+  border: black 1px;
+}
+
+.body-controls {
+  position: absolute;
+  top: 0px;
+  left: 300px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homeracker Rack Configurator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          sans-serif;
+        overflow: hidden;
+      }
+
+      #app {
+        display: flex;
+        height: 100vh;
+      }
+
+      #sidebar {
+        width: 300px;
+        background: #1a1a1a;
+        color: white;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      #viewer {
+        flex: 1;
+        background: #2d2d2d;
+      }
+
+      .category {
+        margin-bottom: 20px;
+      }
+
+      .category h3 {
+        color: #64ffda;
+        margin-bottom: 10px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .model-item {
+        background: #333;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        cursor: move;
+        transition: background 0.2s;
+      }
+
+      .model-item:hover {
+        background: #444;
+      }
+
+      .controls {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 10px;
+        border-radius: 4px;
+      }
+
+      button {
+        background: #64ffda;
+        color: #1a1a1a;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        margin: 5px;
+      }
+
+      button:hover {
+        background: #52e0c4;
+      }
+    </style>
+
+    <link rel="stylesheet" href="public/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="sidebar">
+        <h1>Homeracker Configurator</h1>
+        <div id="library"></div>
+      </div>
+      <div id="viewer"></div>
+    </div>
+
+    <div class="controls">
+      <button id="resetView">Reset View</button>
+      <button id="saveConfig">Save Configuration</button>
+      <button id="exportSTL">Export STL</button>
+    </div>
+
+    <div class="body-controls">
+      <button id="rotateZ">Rotate Z</button>
+      <button id="rotateY">Rotate Y</button>
+      <button id="rotateX">Rotate X</button>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
