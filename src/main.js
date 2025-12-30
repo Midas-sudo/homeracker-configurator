@@ -185,15 +185,15 @@ class RackConfigurator {
         color: 0x888888,
       },
       {
-        id: "rail_horizontal",
-        name: "Horizontal Rail",
+        id: "rail_20h",
+        name: "Rail (20 Hole)",
         category: "rails",
-        url: "public/models/supports/support_4.stl",
+        url: "public/models/supports/support_20.stl",
         rackUnits: 1,
         color: 0x666666,
         anchorPattern: {
           spacing: [0, this.holeSpacing, 0],
-          count: 4,
+          count: 20,
           type: "male",
         },
       },
@@ -244,12 +244,28 @@ class RackConfigurator {
         ],
       },
       {
-        id: "shelf",
-        name: "Server Shelf",
-        category: "accessories",
-        url: "public/models/accessories/shelf.stl",
-        rackUnits: 2,
-        color: 0x4ae24a,
+        id: "connector_3-3",
+        name: "Connector 3D 3Directions",
+        category: "Connectors",
+        url: "public/models/connectors/connector_3-3.stl",
+        color: 0xe2a84a,
+        anchorVectors: [
+          {
+            name: "+z_hole",
+            position: new THREE.Vector3(0, 0, 15),
+            type: "female",
+          },
+          {
+            name: "+x_hole",
+            position: new THREE.Vector3(15, 0, 0),
+            type: "female",
+          },
+          {
+            name: "+y_hole",
+            position: new THREE.Vector3(0, 15, 0),
+            type: "female",
+          },
+        ],
       },
     ];
 
@@ -396,11 +412,11 @@ class RackConfigurator {
               if (geometry && geometry.isBufferGeometry && !geometry.attributes.normal) {
                 geometry.computeVertexNormals();
               }
-
+              console.log("Loaded STL geometry:", geometry);
               // Center geometry so positioning is more intuitive
-              if (geometry && geometry.center) {
-                geometry.center();
-              }
+              // if (geometry && geometry.center) {
+              //   geometry.center();
+              // }
 
               const material = new THREE.MeshStandardMaterial({
                 color: modelData.color || 0x888888,
