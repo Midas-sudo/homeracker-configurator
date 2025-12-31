@@ -1,0 +1,14 @@
+export const RACK_CONSTANTS = {
+  STANDARD_UNITS: 42,
+  UNIT_HEIGHT_INCHES: 1.75,
+  GRID_SIZE: 45,
+  HOLE_SPACING: 15,
+  SNAP_DISTANCE: 10.0,
+  DEFAULT_COLOR: 0x888888
+};
+
+export const ANCHOR_TYPES = {
+  MALE: 'male',
+  FEMALE: 'female',
+  GENERIC: 'generic'
+};
