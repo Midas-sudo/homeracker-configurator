@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <title>Homeracker Rack Configurator</title>
   <style>
     * {
@@ -43,9 +44,36 @@
     .category h3 {
       color: #64ffda;
       margin-bottom: 10px;
-      font-size: 14px;
+      font-size: 17px;
       text-transform: uppercase;
       letter-spacing: 1px;
+    }
+
+    .model-config-item {
+      display: flex;
+      flex-direction: column;
+      background: #808080;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      font-size: large;
+      gap: 7px;
+    }
+
+    .model-config-item input {
+      padding: 5px;
+      border-radius: 4px;
+      border: none;
+      font-size: medium;
+    }
+
+    .model-config-checkbox {
+      display: flex;
+      background: #808080;
+      border-radius: 4px;
+      font-size: large;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .model-item {
@@ -119,25 +147,26 @@
       }
     </script>
   <script type="module" src="src/main.js"></script>
+  //
   <script type="module">
-    import OpenSCAD from "./src/openscad/openscad.js";
-    import { saveSTL } from "./src/storage/db.js";
-
-    const filename = "./cube.stl";
-
-    const instance = await OpenSCAD({ noInitialRun: true });
-    instance.FS.writeFile("input.scad", `cube(10);`); // OpenSCAD script to generate a 10mm cube
-
-    instance.callMain(["input.scad", "-o", filename]);
-
-    // Save the generated STL to storage
-
-
-
-
-    const stlData = instance.FS.readFile("cube.stl");
-    await saveSTL("rack-v1", stlData);
-
+    //   import OpenSCAD from "./src/openscad/openscad.js";
+    //   import { saveSTL } from "./src/storage/db.js";
+    //
+    //   const filename = "./cube.stl";
+    //
+    //   const instance = await OpenSCAD({ noInitialRun: true });
+    //   instance.FS.writeFile("input.scad", `cube(10);`); // OpenSCAD script to generate a 10mm cube
+    //
+    //   instance.callMain(["input.scad", "-o", filename]);
+    //
+    //   // Save the generated STL to storage
+    //
+    //
+    //
+    //
+    //   const stlData = instance.FS.readFile("cube.stl");
+    //   await saveSTL("rack-v1", stlData);
+    // 
   </script>
 </body>
 
