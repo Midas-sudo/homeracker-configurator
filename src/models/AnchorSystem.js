@@ -102,6 +102,10 @@ export class AnchorSystem {
                 anchors.push(pos);
             }
             return anchors;
+        } else if (anchorPattern.type == "connectors"){
+            const anchors = [];
+            // 
+            return anchors;
         }
     }
 

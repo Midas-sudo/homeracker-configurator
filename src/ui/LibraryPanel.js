@@ -16,7 +16,7 @@ export class LibraryPanel {
       title.textContent = category.toUpperCase();
       categoryEl.appendChild(title);
 
-      if (category === "dynamic_rails") {
+      if (category === "dynamic_supports") {
         const supportConfigBox = document.createElement("div");
         supportConfigBox.className = "model-config-item";
 
@@ -60,10 +60,66 @@ export class LibraryPanel {
           const options = {
             size: parseInt(sizeInput.value),
             xHoles: xHolesInput.checked,
-          }
+          };
           const model = { ...models[0], modelFunction: modelFunction, options: options };
           e.dataTransfer.setData("model", JSON.stringify(model));
         });
+      } else if (category === "dynamic_connectors") {
+        const connectorsConfigBox = document.createElement("div");
+        connectorsConfigBox.className = "model-config-item";
+
+        const directionsLabel = document.createElement("label");
+        directionsLabel.textContent = "Select Directions: ";
+        connectorsConfigBox.appendChild(directionsLabel);
+
+        const cubeScene = this.createCubeScene("80px");
+        connectorsConfigBox.appendChild(cubeScene);
+
+        const xPullThroughCheckboxDiv = document.createElement("div");
+        xPullThroughCheckboxDiv.className = "model-config-checkbox";
+        const xPullThroughCheckboxLabel = document.createElement("label");
+        xPullThroughCheckboxLabel.textContent = "Enable X Pull-Through  ";
+        xPullThroughCheckboxDiv.appendChild(xPullThroughCheckboxLabel);
+        const extraInfo = document.createElement("i");
+        extraInfo.className = "fa fa-info-circle";
+        extraInfo.title =
+          "X Pull-Through allows support pieces to pass through the connector along the axis.";
+        xPullThroughCheckboxLabel.appendChild(extraInfo);
+        const xPullThroughInput = document.createElement("input");
+        xPullThroughInput.type = "checkbox";
+        xPullThroughInput.checked = false;
+        xPullThroughCheckboxDiv.appendChild(xPullThroughInput);
+        connectorsConfigBox.appendChild(xPullThroughCheckboxDiv);
+
+        const item = document.createElement("div");
+        item.className = "model-item";
+        item.textContent = "Drag to add Connector";
+        item.draggable = true;
+
+        connectorsConfigBox.appendChild(item);
+
+        item.addEventListener("dragstart", (e) => {
+          const directions = [];
+          const cube = cubeScene.querySelector(".cube");
+          const faces = cube.querySelectorAll(".face.selected");
+          let config = [false, false, false, false, false, false];
+          faces.forEach((face) => {
+            const correspondance = ["left", "right", "front", "back", "top", "bottom"].indexOf(
+              face.classList[1]
+            );
+            config[correspondance] = true;
+          });
+          console.log("Connector directions config:", `[${config.join(", ")}]`);
+          const modelFunction = `custom_connector([${config.join(", ")}], ${xPullThroughInput.checked});`;
+          const options = {
+            directions: directions,
+            xPullThrough: xPullThroughInput.checked,
+          };
+          const model = { ...models[0], modelFunction: modelFunction, options: options };
+          e.dataTransfer.setData("model", JSON.stringify(model));
+        });
+
+        categoryEl.appendChild(connectorsConfigBox);
       } else {
         models.forEach((model) => {
           const item = document.createElement("div");
@@ -92,5 +148,44 @@ export class LibraryPanel {
       const modelData = JSON.parse(e.dataTransfer.getData("model"));
       this.configurator.addModelToScene(modelData);
     });
+  }
+
+  createCubeScene() {
+    const sceneEl = document.createElement("div");
+    sceneEl.className = "scene";
+
+    const cubeEl = document.createElement("div");
+    cubeEl.className = "cube";
+
+    cubeEl.isDown = false;
+    cubeEl.x = 30;
+    cubeEl.y = -25;
+
+    cubeEl.addEventListener("mousedown", () => (cubeEl.isDown = true));
+    document.addEventListener("mouseup", () => (cubeEl.isDown = false));
+
+    document.addEventListener("mousemove", (e) => {
+      if (!cubeEl.isDown) return;
+      cubeEl.x += e.movementX * 0.8;
+      cubeEl.y -= e.movementY * 0.8;
+      cubeEl.style.transform = `rotateX(${cubeEl.y}deg) rotateY(${cubeEl.x}deg)`;
+    });
+
+    const faces = ["front", "back", "right", "left", "top", "bottom"];
+    faces.forEach((face) => {
+      const faceEl = document.createElement("div");
+      faceEl.className = `face ${face}`;
+      faceEl.textContent = face.charAt(0).toUpperCase() + face.slice(1);
+      faceEl.id = `${face}`;
+      cubeEl.appendChild(faceEl);
+      console.log("Adding face listener to", faceEl.id);
+
+      faceEl.addEventListener("click", () => {
+        faceEl.classList.toggle("selected");
+      });
+    });
+
+    sceneEl.appendChild(cubeEl);
+    return sceneEl;
   }
 }

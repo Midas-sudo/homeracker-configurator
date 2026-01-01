@@ -31,3 +31,19 @@ include <lib/support.scad>
 include <lib/connector.scad>
 include <lib/lockpin.scad>
 include <lib/constants.scad>
+
+
+module custom_connector(config, pull_through_axis="none", is_foot=false, optimal_orientation=false) {
+  // Subtract Pull-Through Hole if applicable
+  difference() {
+    // Combine connector with Printing interfaces
+    union() {
+        rotation = optimal_orientation ? [0,-135,45] : [0,0,0];
+        rotate(rotation)
+        difference() {
+          connector_raw(config, is_foot);
+          pull_through_hole(pull_through_axis, is_foot);
+      }
+    }
+  }
+}

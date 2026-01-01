@@ -9,7 +9,7 @@ export class ModelLibrary {
       {
         id: "dynamic_rail",
         name: "Support",
-        category: "dynamic_rails",
+        category: "dynamic_supports",
         rackUnits: 1,
         color: 0x666666,
         anchorPattern: {
@@ -20,9 +20,22 @@ export class ModelLibrary {
         },
       },
       {
+        id: "dynamic_connector",
+        name: "Support",
+        category: "dynamic_connectors",
+        rackUnits: 1,
+        color: 0x666666,
+        anchorPattern: {
+          type: "connectors",
+          generate: true,
+          holeSpacing: this.holeSpacing,
+          size: 1,
+        },
+      },
+      {
         id: "rail_20h",
         name: "Rail (20 Hole)",
-        category: "rails",
+        category: "supports",
         url: "public/models/supports/support_20.stl",
         rackUnits: 1,
         color: 0x666666,
@@ -100,6 +113,6 @@ export class ModelLibrary {
   }
 
   getModelById(id) {
-    return this.models.find(model => model.id === id);
+    return this.models.find((model) => model.id === id);
   }
 }

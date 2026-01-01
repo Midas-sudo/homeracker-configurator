@@ -1,144 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <title>Homeracker Rack Configurator</title>
+    <style>
+      :root {
+        --size: 80px;
+      }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <title>Homeracker Rack Configurator</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-        sans-serif;
-      overflow: hidden;
-    }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          sans-serif;
+        overflow: hidden;
+      }
 
-    #app {
-      display: flex;
-      height: 100vh;
-    }
+      #app {
+        display: flex;
+        height: 100vh;
+      }
 
-    #sidebar {
-      width: 300px;
-      background: #1a1a1a;
-      color: white;
-      padding: 20px;
-      overflow-y: auto;
-    }
+      #sidebar {
+        width: 300px;
+        background: #1a1a1a;
+        color: white;
+        padding: 20px;
+        overflow-y: auto;
+      }
 
-    #viewer {
-      flex: 1;
-      background: #2d2d2d;
-    }
+      #viewer {
+        flex: 1;
+        background: #2d2d2d;
+      }
 
-    .category {
-      margin-bottom: 20px;
-    }
+      .category {
+        margin-bottom: 20px;
+      }
 
-    .category h3 {
-      color: #64ffda;
-      margin-bottom: 10px;
-      font-size: 17px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+      .category h3 {
+        color: #64ffda;
+        margin-bottom: 10px;
+        font-size: 17px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
 
-    .model-config-item {
-      display: flex;
-      flex-direction: column;
-      background: #808080;
-      padding: 10px;
-      margin-bottom: 8px;
-      border-radius: 4px;
-      font-size: large;
-      gap: 7px;
-    }
+      .model-config-item {
+        display: flex;
+        flex-direction: column;
+        background: #808080;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        font-size: large;
+        gap: 7px;
+      }
 
-    .model-config-item input {
-      padding: 5px;
-      border-radius: 4px;
-      border: none;
-      font-size: medium;
-    }
+      .model-config-item input {
+        padding: 5px;
+        border-radius: 4px;
+        border: none;
+        font-size: medium;
+      }
 
-    .model-config-checkbox {
-      display: flex;
-      background: #808080;
-      border-radius: 4px;
-      font-size: large;
-      justify-content: space-between;
-      align-items: center;
-    }
+      .model-config-checkbox {
+        display: flex;
+        background: #808080;
+        border-radius: 4px;
+        font-size: large;
+        justify-content: space-between;
+        align-items: center;
+      }
 
-    .model-item {
-      background: #333;
-      padding: 10px;
-      margin-bottom: 8px;
-      border-radius: 4px;
-      cursor: move;
-      transition: background 0.2s;
-    }
+      .model-item {
+        background: #333;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        cursor: move;
+        transition: background 0.2s;
+      }
 
-    .model-item:hover {
-      background: #444;
-    }
+      .model-item:hover {
+        background: #444;
+      }
 
-    .controls {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: rgba(0, 0, 0, 0.7);
-      padding: 10px;
-      border-radius: 4px;
-    }
+      .controls {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 10px;
+        border-radius: 4px;
+      }
 
-    button {
-      background: #64ffda;
-      color: #1a1a1a;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-      margin: 5px;
-    }
+      button {
+        background: #64ffda;
+        color: #1a1a1a;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        margin: 5px;
+      }
 
-    button:hover {
-      background: #52e0c4;
-    }
-  </style>
+      button:hover {
+        background: #52e0c4;
+      }
 
-  <link rel="stylesheet" href="public/main.css" />
-</head>
+      .scene {
+        width: 140px;
+        height: 140px;
+        perspective: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-<body>
-  <div id="app">
-    <div id="sidebar">
-      <h1>Homeracker Configurator</h1>
-      <div id="library"></div>
+      .cube {
+        width: var(--size);
+        height: var(--size);
+        position: relative;
+        transform-style: preserve-3d;
+        transform: rotateX(-25deg) rotateY(30deg);
+      }
+
+      .face {
+        position: absolute;
+        width: var(--size);
+        height: var(--size);
+        background: rgba(100, 150, 255, 0.85);
+        border: 2px solid #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      /* Face positioning */
+      .front {
+        transform: rotateY(0deg) translateZ(calc(var(--size) / 2));
+      }
+      .back {
+        transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
+      }
+      .right {
+        transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+      }
+      .left {
+        transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+      }
+      .top {
+        transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+      }
+      .bottom {
+        transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+      }
+
+      /* Hover feedback */
+      .face:hover {
+        background: rgba(255, 180, 80, 0.9);
+      }
+
+      .face.selected {
+        background: rgba(80, 220, 150, 0.95);
+      }
+    </style>
+
+    <link rel="stylesheet" href="public/main.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <div id="sidebar">
+        <h1>Homeracker Configurator</h1>
+        <div id="library"></div>
+      </div>
+      <div id="viewer"></div>
     </div>
-    <div id="viewer"></div>
-  </div>
 
-  <div class="controls">
-    <button id="resetView">Reset View</button>
-    <button id="saveConfig">Save Configuration</button>
-    <button id="exportSTL">Export STL</button>
-  </div>
+    <div class="controls">
+      <button id="resetView">Reset View</button>
+      <button id="saveConfig">Save Configuration</button>
+      <button id="exportSTL">Export STL</button>
+    </div>
 
-  <div class="body-controls">
-    <button id="rotateZ">Rotate Z</button>
-    <button id="rotateY">Rotate Y</button>
-    <button id="rotateX">Rotate X</button>
-  </div>
+    <div class="body-controls">
+      <button id="rotateZ">Rotate Z</button>
+      <button id="rotateY">Rotate Y</button>
+      <button id="rotateX">Rotate X</button>
+    </div>
 
-  <script type="importmap">
+    <div class="loading-modal" id="loadingModal" style="display: none">
+      <div class="loading-spinner"></div>
+      <p>Generating Model...</p>
+    </div>
+
+    <script type="importmap">
       {
         "imports": {
           "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
@@ -146,28 +216,6 @@
         }
       }
     </script>
-  <script type="module" src="src/main.js"></script>
-  //
-  <script type="module">
-    //   import OpenSCAD from "./src/openscad/openscad.js";
-    //   import { saveSTL } from "./src/storage/db.js";
-    //
-    //   const filename = "./cube.stl";
-    //
-    //   const instance = await OpenSCAD({ noInitialRun: true });
-    //   instance.FS.writeFile("input.scad", `cube(10);`); // OpenSCAD script to generate a 10mm cube
-    //
-    //   instance.callMain(["input.scad", "-o", filename]);
-    //
-    //   // Save the generated STL to storage
-    //
-    //
-    //
-    //
-    //   const stlData = instance.FS.readFile("cube.stl");
-    //   await saveSTL("rack-v1", stlData);
-    // 
-  </script>
-</body>
-
+    <script type="module" src="src/main.js"></script>
+  </body>
 </html>

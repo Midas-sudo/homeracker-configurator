@@ -39,18 +39,5 @@ export class Toolbar {
                 this.configurator.selectionManager.selectedObject.rotation.x += Math.PI / 2;
             }
         });
-
-        // Rotation buttons
-        document.getElementById("rotateZ").addEventListener("click", () => {
-            this.configurator.selectionManager.rotateSelected('z');
-        });
-
-        document.getElementById("rotateY").addEventListener("click", () => {
-            this.configurator.selectionManager.rotateSelected('y');
-        });
-
-        document.getElementById("rotateX").addEventListener("click", () => {
-            this.configurator.selectionManager.rotateSelected('x');
-        });
     }
 }
