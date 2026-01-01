@@ -11,51 +11,59 @@ import { Toolbar } from '../ui/Toolbar.js';
 import { STLExport } from '../export/STLExport.js';
 import { SaveConfig } from '../export/SaveConfig.js';
 
+import { OpenscadSystem } from '../openscad/OpenscadSystem.js';
+
 export class RackConfigurator {
   constructor() {
+    // Openscad support
+    this.openscadSystem = new OpenscadSystem();
+
     // Core systems
     this.sceneManager = new SceneManager();
     this.controlsManager = new ControlsManager(this.sceneManager.camera, this.sceneManager.renderer);
     this.animationLoop = new AnimationLoop(this.sceneManager, this.controlsManager);
-    
+
     // Models and interaction
     this.modelLibrary = new ModelLibrary();
-    this.modelLoader = new ModelLoader(this.sceneManager);
+    this.modelLoader = new ModelLoader(this.sceneManager, this.openscadSystem);
     this.anchorSystem = new AnchorSystem();
     this.selectionManager = new SelectionManager(this.sceneManager, this.modelLoader.models);
-    
+
     // UI components
     this.libraryPanel = new LibraryPanel(this);
     this.toolbar = new Toolbar(this);
-    
+
     // Export systems
     this.stlExport = new STLExport();
     this.saveConfig = new SaveConfig();
-    
+
     // State
     this.models = this.modelLoader.models;
     this.selectedObject = null;
-    
+
     // Constants
     this.rackUnits = 42;
     this.unitHeight = 1.75;
     this.gridSize = 45;
     this.holeSpacing = 15;
-    
+
     this.init();
   }
 
   init() {
+    // Setup Openscad system
+    //this.openscadSystem.setup();
+
     // Setup UI
     this.libraryPanel.setup();
     this.toolbar.setup();
-    
+
     // Setup controls with models reference
     this.controlsManager.setModels(this.models);
-    
+
     // Setup input bindings
     this.inputBindings = new InputBindings(this);
-    
+
     // Start animation
     this.animationLoop.start();
   }
@@ -73,8 +81,8 @@ export class RackConfigurator {
       }
 
       console.log("Model added to scene:", mesh);
-      
-      // Update controls
+
+        // Update controls
       this.controlsManager.updateDragControls(this.models);
       return mesh;
     }
