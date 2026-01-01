@@ -3,8 +3,9 @@ import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { loadSTL } from "../storage/db.js";
 
 export class ModelLoader {
-  constructor(sceneManager) {
+  constructor(sceneManager, openscadSystem) {
     this.sceneManager = sceneManager;
+    this.openscadSystem = openscadSystem;
     this.models = [];
     this.loadedModels = new Map();
   }
@@ -15,6 +16,8 @@ export class ModelLoader {
 
       if (modelData.url) {
         mesh = await this.loadSTL(modelData);
+      } else if (modelData.modelFunction) {
+        mesh = await this.buildDynamicModel(modelData);
       } else {
         mesh = this.createPrimitive(modelData);
       }
@@ -77,5 +80,42 @@ export class ModelLoader {
       roughness: 0.7,
     });
     return new THREE.Mesh(geometry, material);
+  }
+
+
+  async buildDynamicModel(modelData) {
+    return new Promise(async (resolve, reject) => {
+      console.log("Building dynamic model with function:", modelData.modelFunction);
+
+      let modelName = modelData.name || "dynamic-model";
+      for (const [key, value] of Object.entries(modelData.options || {})) {
+        console.log(`Option: ${key} = ${value}`);
+        modelName += `_${key}-${value}`;
+      }
+
+      modelData.modelName = modelName;
+      const stlData = await this.openscadSystem.generateSTLFromSCAD(modelName, modelData.modelFunction);
+
+      const loader = new STLLoader();
+      const geometry = loader.parse(stlData.buffer);
+
+
+      if (geometry && geometry.isBufferGeometry && !geometry.attributes.normal) {
+        geometry.computeVertexNormals();
+      }
+      const material = new THREE.MeshStandardMaterial({
+        color: modelData.color || 0x888888,
+        metalness: 0.3,
+        roughness: 0.7,
+      });
+
+      resolve(new THREE.Mesh(geometry, material));
+    },
+      undefined,
+      (error) => {
+        console.warn("Failed to load STL, using primitive:", error);
+        resolve(this.createPrimitive(modelData));
+      }
+    );
   }
 }

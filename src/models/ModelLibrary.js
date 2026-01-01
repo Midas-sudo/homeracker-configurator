@@ -7,6 +7,19 @@ export class ModelLibrary {
   getLibrary() {
     return [
       {
+        id: "dynamic_rail",
+        name: "Support",
+        category: "dynamic_rails",
+        rackUnits: 1,
+        color: 0x666666,
+        anchorPattern: {
+          type: "supports",
+          generate: true,
+          holeSpacing: this.holeSpacing,
+          size: 1,
+        },
+      },
+      {
         id: "rail_20h",
         name: "Rail (20 Hole)",
         category: "rails",

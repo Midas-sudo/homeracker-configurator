@@ -36,7 +36,7 @@ export class AnchorSystem {
         });
 
         if (anchorPattern) {
-            const patternAnchors = this.anchorCalculator(anchorPattern);
+            const patternAnchors = anchorPattern.generate ? this.anchorGenerator(anchorPattern) : this.anchorCalculator(anchorPattern);
             console.log("Pattern anchors calculated:", patternAnchors);
 
             patternAnchors.forEach((patAnchor, index) => {
@@ -92,6 +92,17 @@ export class AnchorSystem {
             }
         }
         return anchors;
+    }
+
+    anchorGenerator(anchorPattern) {
+        if (anchorPattern.type == "supports") {
+            const anchors = [];
+            for (let i = 0; i < anchorPattern.size; i++) {
+                const pos = new THREE.Vector3(0, i * anchorPattern.holeSpacing, 0);
+                anchors.push(pos);
+            }
+            return anchors;
+        }
     }
 
     getWorldAnchorPosition(anchor) {
