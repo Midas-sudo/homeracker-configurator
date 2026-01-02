@@ -88,6 +88,7 @@ export class ModelLoader {
       async (resolve, reject) => {
         let modelName = modelData.name || "dynamic-model";
         for (const [key, value] of Object.entries(modelData.options || {})) {
+          console.log("Option:", key, value);
           modelName += `_${key}-${value}`;
         }
         modelData.modelName = modelName;

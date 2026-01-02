@@ -97,12 +97,26 @@ export class AnchorSystem {
     anchorGenerator(anchorPattern) {
         if (anchorPattern.type == "supports") {
             const anchors = [];
-            for (let i = 0; i < anchorPattern.size; i++) {
-                const pos = new THREE.Vector3(0, i * anchorPattern.holeSpacing, 0);
-                anchors.push(pos);
+
+            if (anchorPattern.size % 2 === 0) {
+                for (let i = 0; i < anchorPattern.size / 2; i++) {
+                    const pos1 = new THREE.Vector3(0, (i + 0.5) * anchorPattern.holeSpacing, 0);
+                    const pos2 = new THREE.Vector3(0, -(i + 0.5) * anchorPattern.holeSpacing, 0);
+                    anchors.push(pos1);
+                    anchors.push(pos2);
+                }
+            } else {
+                const centerPos = new THREE.Vector3(0, 0, 0);
+                anchors.push(centerPos);
+                for (let i = 1; i <= Math.floor(anchorPattern.size / 2); i++) {
+                    const pos1 = new THREE.Vector3(0, i * anchorPattern.holeSpacing, 0);
+                    const pos2 = new THREE.Vector3(0, -i * anchorPattern.holeSpacing, 0);
+                    anchors.push(pos1);
+                    anchors.push(pos2);
+                }
             }
             return anchors;
-        } else if (anchorPattern.type == "connectors"){
+        } else if (anchorPattern.type == "connectors") {
             const anchors = [];
             // 
             return anchors;

@@ -75,21 +75,72 @@ export class LibraryPanel {
         const cubeScene = this.createCubeScene("80px");
         connectorsConfigBox.appendChild(cubeScene);
 
-        const xPullThroughCheckboxDiv = document.createElement("div");
-        xPullThroughCheckboxDiv.className = "model-config-checkbox";
-        const xPullThroughCheckboxLabel = document.createElement("label");
-        xPullThroughCheckboxLabel.textContent = "Enable X Pull-Through  ";
-        xPullThroughCheckboxDiv.appendChild(xPullThroughCheckboxLabel);
+        const PullThroughCheckboxDiv = document.createElement("div");
+        PullThroughCheckboxDiv.className = "model-config-checkbox-multiple";
+        const PullThroughCheckboxLabel = document.createElement("label");
+        PullThroughCheckboxLabel.textContent = "Enable Pull-Through: ";
+        PullThroughCheckboxDiv.appendChild(PullThroughCheckboxLabel);
         const extraInfo = document.createElement("i");
         extraInfo.className = "fa fa-info-circle";
         extraInfo.title =
-          "X Pull-Through allows support pieces to pass through the connector along the axis.";
-        xPullThroughCheckboxLabel.appendChild(extraInfo);
+          "Pull-Through allows support pieces to pass through the connector along the selected axis.";
+        PullThroughCheckboxLabel.appendChild(extraInfo);
+
+        const xPullThroughLabel = document.createElement("label");
+        xPullThroughLabel.textContent = "X Axis ";
+        PullThroughCheckboxDiv.appendChild(xPullThroughLabel);
         const xPullThroughInput = document.createElement("input");
         xPullThroughInput.type = "checkbox";
         xPullThroughInput.checked = false;
-        xPullThroughCheckboxDiv.appendChild(xPullThroughInput);
-        connectorsConfigBox.appendChild(xPullThroughCheckboxDiv);
+        xPullThroughLabel.appendChild(xPullThroughInput);
+
+        const yPullThroughLabel = document.createElement("label");
+        yPullThroughLabel.textContent = "Y Axis ";
+        PullThroughCheckboxDiv.appendChild(yPullThroughLabel);
+        const yPullThroughInput = document.createElement("input");
+        yPullThroughInput.type = "checkbox";
+        yPullThroughInput.checked = false;
+        yPullThroughLabel.appendChild(yPullThroughInput);
+
+        const zPullThroughLabel = document.createElement("label");
+        zPullThroughLabel.textContent = "Z Axis ";
+        PullThroughCheckboxDiv.appendChild(zPullThroughLabel);
+        const zPullThroughInput = document.createElement("input");
+        zPullThroughInput.type = "checkbox";
+        zPullThroughInput.checked = false;
+        zPullThroughLabel.appendChild(zPullThroughInput);
+
+        xPullThroughInput.addEventListener("change", () => {
+          if (xPullThroughInput.checked) {
+            yPullThroughInput.checked = false;
+            zPullThroughInput.checked = false;
+          }
+        });
+
+        yPullThroughInput.addEventListener("change", () => {
+          if (yPullThroughInput.checked) {
+            xPullThroughInput.checked = false;
+            zPullThroughInput.checked = false;
+          }
+        });
+
+        zPullThroughInput.addEventListener("change", () => {
+          if (zPullThroughInput.checked) {
+            xPullThroughInput.checked = false;
+            yPullThroughInput.checked = false;
+          }
+        });
+
+        const PullThroughInput = {
+          get checked() {
+            if (xPullThroughInput.checked) return 'x';
+            if (yPullThroughInput.checked) return 'y';
+            if (zPullThroughInput.checked) return 'z';
+            return false;
+          }
+        };
+
+        connectorsConfigBox.appendChild(PullThroughCheckboxDiv);
 
         const item = document.createElement("div");
         item.className = "model-item";
@@ -99,7 +150,6 @@ export class LibraryPanel {
         connectorsConfigBox.appendChild(item);
 
         item.addEventListener("dragstart", (e) => {
-          const directions = [];
           const cube = cubeScene.querySelector(".cube");
           const faces = cube.querySelectorAll(".face.selected");
           let config = [false, false, false, false, false, false];
@@ -109,11 +159,11 @@ export class LibraryPanel {
             );
             config[correspondance] = true;
           });
-          console.log("Connector directions config:", `[${config.join(", ")}]`);
-          const modelFunction = `custom_connector([${config.join(", ")}], ${xPullThroughInput.checked});`;
+          const PullThrough = PullThroughInput.checked;
+          const modelFunction = `custom_connector([${config.join(", ")}], "${PullThrough}");`;
           const options = {
-            directions: directions,
-            xPullThrough: xPullThroughInput.checked,
+            directions: config,
+            PullThrough: PullThrough,
           };
           const model = { ...models[0], modelFunction: modelFunction, options: options };
           e.dataTransfer.setData("model", JSON.stringify(model));

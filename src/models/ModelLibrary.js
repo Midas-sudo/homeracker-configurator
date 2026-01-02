@@ -11,7 +11,7 @@ export class ModelLibrary {
         name: "Support",
         category: "dynamic_supports",
         rackUnits: 1,
-        color: 0x666666,
+        color: 0xffc699,
         anchorPattern: {
           type: "supports",
           generate: true,
@@ -21,10 +21,10 @@ export class ModelLibrary {
       },
       {
         id: "dynamic_connector",
-        name: "Support",
+        name: "Connector",
         category: "dynamic_connectors",
         rackUnits: 1,
-        color: 0x666666,
+        color: 0x93b3a7,
         anchorPattern: {
           type: "connectors",
           generate: true,
