@@ -84,7 +84,7 @@ export class OpenscadSystem {
         try {
             const fullCode = this.baseLibs + "\n" + modelCode;
             openscad.FS.writeFile("input.scad", fullCode);
-            openscad.callMain(["input.scad",  "-o", "output.stl"]);
+            openscad.callMain(["input.scad", "-q", "-o", "output.stl"]);
             const stlData = openscad.FS.readFile("output.stl");
 
             this.cleanupInstance(openscad);
