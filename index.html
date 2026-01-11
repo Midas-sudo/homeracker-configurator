@@ -1,227 +1,669 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="icon" type="image/png" href="https://homeracker.org/favicon.ico" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: { DEFAULT: "#00f090", hover: "#00c476", glow: "rgba(0, 240, 144, 0.5)" },
+              dark: {
+                bg: "#050505",
+                surface: "#0e0e0e",
+                panel: "#141414",
+                border: "#262626",
+                input: "#1a1a1a",
+              },
+              primary: "#13daec",
+              "background-light": "#f6f8f8",
+              "background-dark": "#102022",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+              display: "Space Grotesk",
+            },
+            boxShadow: {
+              glow: "0 0 20px -5px var(--tw-shadow-color)",
+              hud: "0 4px 30px rgba(0, 0, 0, 0.5)",
+            },
+            borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
-  <link rel="icon" type="image/png" href="https://homeracker.org/favicon.ico" />
-  <title>Homeracker Rack Configurator</title>
-  <style>
-    :root {
-      --size: 80px;
-    }
+    <title>Homeracker Rack Configurator</title>
+    <style>
+      :root {
+        --size: 80px;
+      }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-        sans-serif;
-      overflow: hidden;
-    }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          sans-serif;
+        overflow: hidden;
+      }
 
-    #app {
-      display: flex;
-      height: 100vh;
-    }
+      #app {
+        display: flex;
+        height: 100vh;
+      }
 
-    #sidebar {
-      width: 300px;
-      background: #1a1a1a;
-      color: white;
-      padding: 20px;
-      overflow-y: auto;
-    }
+      #sidebar {
+        width: 300px;
+        background: #1a1a1a;
+        color: white;
+        padding: 20px;
+        overflow-y: auto;
+      }
 
-    #viewer {
-      flex: 1;
-      background: #2d2d2d;
-    }
+      #viewer {
+        flex: 1;
+        background: #2d2d2d;
+      }
 
-    .category {
-      margin-bottom: 20px;
-    }
+      .category {
+        margin-bottom: 20px;
+      }
 
-    .category h3 {
-      color: #64ffda;
-      margin-bottom: 10px;
-      font-size: 17px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+      .category h3 {
+        color: #64ffda;
+        margin-bottom: 10px;
+        font-size: 17px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
 
-    .model-config-item {
-      display: flex;
-      flex-direction: column;
-      background: #808080;
-      padding: 10px;
-      margin-bottom: 8px;
-      border-radius: 4px;
-      font-size: large;
-      gap: 7px;
-    }
+      .model-config-item {
+        display: flex;
+        flex-direction: column;
+        background: #808080;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        font-size: large;
+        gap: 7px;
+      }
 
-    .model-config-item input {
-      padding: 5px;
-      border-radius: 4px;
-      border: none;
-      font-size: medium;
-    }
+      .model-config-item input {
+        padding: 5px;
+        border-radius: 4px;
+        border: none;
+        font-size: medium;
+      }
 
-    .model-config-checkbox {
-      display: flex;
-      background: #808080;
-      border-radius: 4px;
-      font-size: large;
-      justify-content: space-between;
-      align-items: center;
-    }
+      .model-config-checkbox {
+        display: flex;
+        background: #808080;
+        border-radius: 4px;
+        font-size: large;
+        justify-content: space-between;
+        align-items: center;
+      }
 
-    .model-config-checkbox-multiple {
-      display: flex;
-      background: #808080;
-      border-radius: 4px;
-      font-size: large;
-      justify-content: space-between;
-      flex-direction: column;
-    }
+      .model-config-checkbox-multiple {
+        display: flex;
+        background: #808080;
+        border-radius: 4px;
+        font-size: large;
+        justify-content: space-between;
+        flex-direction: column;
+      }
 
-    .model-item {
-      background: #333;
-      padding: 10px;
-      margin-bottom: 8px;
-      border-radius: 4px;
-      cursor: move;
-      transition: background 0.2s;
-    }
+      .model-item {
+        background: #333;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        cursor: move;
+        transition: background 0.2s;
+      }
 
-    .model-item:hover {
-      background: #444;
-    }
+      .model-item:hover {
+        background: #444;
+      }
 
-    .controls {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: rgba(0, 0, 0, 0.7);
-      padding: 10px;
-      border-radius: 4px;
-    }
+      .controls {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 10px;
+        border-radius: 4px;
+      }
 
-    button {
-      background: #64ffda;
-      color: #1a1a1a;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-      margin: 5px;
-    }
+      button {
+        background: #64ffda;
+        color: #1a1a1a;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        margin: 5px;
+      }
 
-    button:hover {
-      background: #52e0c4;
-    }
+      button:hover {
+        background: #52e0c4;
+      }
 
-    .scene {
-      width: 140px;
-      height: 140px;
-      perspective: 600px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+      .scene {
+        width: 140px;
+        height: 140px;
+        perspective: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-    .cube {
-      width: var(--size);
-      height: var(--size);
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(-25deg) rotateY(30deg);
-    }
+      .cube {
+        width: var(--size);
+        height: var(--size);
+        position: relative;
+        transform-style: preserve-3d;
+        transform: rotateX(-25deg) rotateY(30deg);
+      }
 
-    .face {
-      position: absolute;
-      width: var(--size);
-      height: var(--size);
-      background: rgba(100, 150, 255, 0.85);
-      border: 2px solid #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-    }
+      .face {
+        position: absolute;
+        width: var(--size);
+        height: var(--size);
+        background: rgba(100, 150, 255, 0.85);
+        border: 2px solid #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+      }
 
-    /* Face positioning */
-    .front {
-      transform: rotateY(0deg) translateZ(calc(var(--size) / 2));
-    }
+      /* Face positioning */
+      .front {
+        transform: rotateY(0deg) translateZ(calc(var(--size) / 2));
+      }
 
-    .back {
-      transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
-    }
+      .back {
+        transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
+      }
 
-    .right {
-      transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
-    }
+      .right {
+        transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+      }
 
-    .left {
-      transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
-    }
+      .left {
+        transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+      }
 
-    .top {
-      transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
-    }
+      .top {
+        transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+      }
 
-    .bottom {
-      transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
-    }
+      .bottom {
+        transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+      }
 
-    /* Hover feedback */
-    .face:hover {
-      background: rgba(255, 180, 80, 0.9);
-    }
+      /* Hover feedback */
+      .face:hover {
+        background: rgba(255, 180, 80, 0.9);
+      }
 
-    .face.selected {
-      background: rgba(80, 220, 150, 0.95);
-    }
-  </style>
+      .face.selected {
+        background: rgba(80, 220, 150, 0.95);
+      }
+    </style>
 
-  <link rel="stylesheet" href="public/main.css" />
-</head>
+    <link rel="stylesheet" href="public/main.css" />
+  </head>
 
-<body>
-  <div id="app">
-    <div id="sidebar">
-      <h1>Homeracker Configurator</h1>
-      <div id="library"></div>
+  <body
+    class="text-gray-300 font-sans h-screen flex overflow-hidden selection:bg-brand selection:text-black"
+  >
+    <aside
+      class="w-[340px] flex-shrink-0 bg-dark-panel border-r border-dark-border flex flex-col h-full z-20 relative"
+    >
+      <div class="p-6 border-b border-dark-border bg-dark-surface/50">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand filled">deployed_code</span>
+              HOMERACKER
+            </h1>
+            <p
+              class="text-[10px] text-brand font-mono font-bold tracking-[0.2em] mt-1 ml-8 opacity-80"
+            >
+              CONFIGURATOR_V3
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-8" id="library">
+        <section>
+          <div class="flex items-center justify-between mb-4">
+            <h2
+              class="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+              Dynamic Supports
+            </h2>
+            <span class="text-[10px] text-gray-600 font-mono">MOD.01</span>
+          </div>
+          <div class="bg-dark-surface border border-dark-border rounded-xl p-4 space-y-4 shadow-sm">
+            <div>
+              <label class="flex justify-between text-xs font-medium text-gray-400 mb-2 font-mono">
+                <span>UNIT SIZE (U)</span>
+                <span class="text-white">3</span>
+              </label>
+              <div class="relative group">
+                <input
+                  class="w-full bg-dark-input border border-dark-border rounded-lg px-3 py-2 text-sm text-white focus:ring-1 focus:ring-brand focus:border-brand outline-none transition-all placeholder-gray-600 font-mono"
+                  type="number"
+                  value="3"
+                  id="support-size-input"
+                />
+                <div
+                  class="absolute right-3 top-2.5 text-xs text-gray-500 pointer-events-none group-focus-within:text-brand"
+                >
+                  UNITS
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <label
+                class="text-sm text-gray-300 flex items-center gap-2 cursor-pointer select-none group"
+              >
+                <span
+                  class="material-symbols-outlined text-gray-500 text-sm group-hover:text-white transition-colors"
+                  >grid_on</span
+                >
+                Include X Holes
+              </label>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input class="sr-only peer" type="checkbox" id="x-holes-checkbox" />
+                <div
+                  class="w-9 h-5 bg-dark-input border border-dark-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-400 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand/20 peer-checked:border-brand peer-checked:after:bg-brand"
+                ></div>
+              </label>
+            </div>
+            <div
+              draggable="true"
+              id="support-item"
+              class="group relative bg-dark-input/50 hover:bg-dark-input border border-dashed border-dark-border hover:border-brand rounded-lg p-4 cursor-grab active:cursor-grabbing transition-all duration-300 flex items-center justify-center gap-3"
+            >
+              <span
+                class="material-symbols-outlined text-gray-500 group-hover:text-brand transition-colors"
+                >drag_pan</span
+              >
+              <span
+                class="text-xs font-medium text-gray-500 group-hover:text-brand transition-colors font-mono"
+                >DRAG Support</span
+              >
+            </div>
+          </div>
+        </section>
+        <section>
+          <div class="flex items-center justify-between mb-4">
+            <h2
+              class="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+              Dynamic Connectors
+            </h2>
+            <span class="text-[10px] text-gray-600 font-mono">MOD.02</span>
+          </div>
+          <div class="bg-dark-surface border border-dark-border rounded-xl p-4 space-y-5 shadow-sm">
+            <div>
+              <label class="block text-xs font-medium text-gray-400 mb-3 font-mono"
+                >CONNECTION PORTS</label
+              >
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="grid grid-cols-3 gap-1.5 p-1.5 bg-dark-input rounded-lg border border-dark-border"
+                >
+                  <div class="w-8 h-8"></div>
+                  <button
+                    class="w-8 h-8 flex items-center justify-center rounded bg-dark-panel hover:bg-brand hover:text-black text-[10px] font-bold text-gray-400 border border-dark-border hover:border-brand transition-all"
+                  >
+                    T
+                  </button>
+                  <div class="w-8 h-8"></div>
+                  <button
+                    class="w-8 h-8 flex items-center justify-center rounded bg-dark-panel hover:bg-brand hover:text-black text-[10px] font-bold text-gray-400 border border-dark-border hover:border-brand transition-all"
+                  >
+                    L
+                  </button>
+                  <div
+                    class="w-8 h-8 flex items-center justify-center rounded bg-brand/10 border border-brand/30"
+                  >
+                    <div
+                      class="w-1.5 h-1.5 bg-brand rounded-full shadow-[0_0_8px_rgba(0,240,144,0.8)]"
+                    ></div>
+                  </div>
+                  <button
+                    class="w-8 h-8 flex items-center justify-center rounded bg-dark-panel hover:bg-brand hover:text-black text-[10px] font-bold text-gray-400 border border-dark-border hover:border-brand transition-all"
+                  >
+                    R
+                  </button>
+                  <div class="w-8 h-8"></div>
+                  <button
+                    class="w-8 h-8 flex items-center justify-center rounded bg-brand text-black shadow-[0_0_10px_rgba(0,240,144,0.3)] text-[10px] font-bold border border-brand transition-all"
+                  >
+                    B
+                  </button>
+                  <div class="w-8 h-8"></div>
+                </div>
+                <button
+                  class="text-[9px] uppercase tracking-wider text-gray-500 hover:text-brand transition-colors border-b border-transparent hover:border-brand pb-0.5"
+                >
+                  Toggle Front / Back
+                </button>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-dark-border">
+              <label
+                class="block text-xs font-medium text-gray-400 mb-3 flex items-center gap-1 font-mono"
+              >
+                PULL-THROUGH
+                <span
+                  class="material-symbols-outlined text-[14px] text-gray-600 cursor-help"
+                  title="Allows material to pass through"
+                  >help</span
+                >
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <label
+                  class="flex items-center justify-center gap-2 p-2 rounded-md bg-dark-panel border border-dark-border cursor-pointer hover:border-gray-500 transition-all group"
+                >
+                  <input
+                    class="rounded-sm border-gray-600 bg-dark-input text-brand focus:ring-0 focus:ring-offset-0 w-3 h-3"
+                    type="checkbox"
+                  />
+                  <span class="text-xs font-bold text-gray-400 group-hover:text-white">X</span>
+                </label>
+                <label
+                  class="flex items-center justify-center gap-2 p-2 rounded-md bg-dark-panel border border-dark-border cursor-pointer hover:border-gray-500 transition-all group"
+                >
+                  <input
+                    class="rounded-sm border-gray-600 bg-dark-input text-brand focus:ring-0 focus:ring-offset-0 w-3 h-3"
+                    type="checkbox"
+                  />
+                  <span class="text-xs font-bold text-gray-400 group-hover:text-white">Y</span>
+                </label>
+                <label
+                  class="flex items-center justify-center gap-2 p-2 rounded-md bg-dark-panel border border-dark-border cursor-pointer hover:border-gray-500 transition-all group"
+                >
+                  <input
+                    class="rounded-sm border-gray-600 bg-dark-input text-brand focus:ring-0 focus:ring-offset-0 w-3 h-3"
+                    type="checkbox"
+                  />
+                  <span class="text-xs font-bold text-gray-400 group-hover:text-white">Z</span>
+                </label>
+              </div>
+            </div>
+            <div
+              draggable="true"
+              id="connector-item"
+              class="group relative bg-dark-input/50 hover:bg-dark-input border border-dashed border-dark-border hover:border-brand rounded-lg p-4 cursor-grab active:cursor-grabbing transition-all duration-300 flex items-center justify-center gap-3"
+            >
+              <span
+                class="material-symbols-outlined text-gray-500 group-hover:text-brand transition-colors"
+                >drag_pan</span
+              >
+              <span
+                class="text-xs font-medium text-gray-500 group-hover:text-brand transition-colors font-mono"
+                >DRAG CONNECTOR</span
+              >
+            </div>
+          </div>
+        </section>
+        <div class="space-y-4 pt-2">
+          <h3
+            class="text-[10px] font-bold text-gray-500 uppercase tracking-widest font-mono border-b border-dark-border pb-2"
+          >
+            Configuration Tree
+          </h3>
+          <div class="space-y-2">
+            <div
+              class="bg-dark-surface hover:bg-dark-input transition-colors rounded-lg p-2.5 flex justify-between items-center group border border-transparent hover:border-dark-border cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-1 h-8 bg-brand rounded-full shadow-[0_0_8px_rgba(0,240,144,0.4)]"
+                ></div>
+                <div>
+                  <div class="text-xs font-medium text-white">Rail System</div>
+                  <div class="text-[10px] text-gray-500 font-mono">20 Holes • Standard</div>
+                </div>
+              </div>
+              <button
+                class="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
+              >
+                <span class="material-symbols-outlined text-sm">close</span>
+              </button>
+            </div>
+            <div
+              class="bg-dark-surface hover:bg-dark-input transition-colors rounded-lg p-2.5 flex justify-between items-center group border border-transparent hover:border-dark-border cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-1 h-8 bg-gray-600 rounded-full"></div>
+                <div>
+                  <div class="text-xs font-medium text-gray-300">Connector 4-Way</div>
+                  <div class="text-[10px] text-gray-500 font-mono">2D Type • Top/Left</div>
+                </div>
+              </div>
+              <button
+                class="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
+              >
+                <span class="material-symbols-outlined text-sm">close</span>
+              </button>
+            </div>
+            <div
+              class="bg-dark-surface hover:bg-dark-input transition-colors rounded-lg p-2.5 flex justify-between items-center group border border-transparent hover:border-dark-border cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-1 h-8 bg-gray-600 rounded-full"></div>
+                <div>
+                  <div class="text-xs font-medium text-gray-300">Connector 3-Way</div>
+                  <div class="text-[10px] text-gray-500 font-mono">3D Type • Multi</div>
+                </div>
+              </div>
+              <button
+                class="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
+              >
+                <span class="material-symbols-outlined text-sm">close</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 bg-dark-surface/50 border-t border-dark-border">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-8 h-8 rounded-full bg-gradient-to-br from-brand to-emerald-700 flex items-center justify-center text-black font-bold text-xs"
+          >
+            US
+          </div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-white">Guest User</div>
+            <div class="text-[10px] text-gray-500">Free Tier</div>
+          </div>
+          <button class="text-gray-500 hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-sm">settings</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+    <main class="flex-1 relative bg-dark-bg overflow-hidden flex flex-col">
+      <div class="absolute top-6 right-6 z-30 flex items-center gap-2">
+        <div
+          class="bg-dark-surface/80 border border-dark-border backdrop-blur-md rounded-full p-1.5 flex items-center gap-1 shadow-hud"
+        >
+          <button
+            class="flex items-center gap-2 px-3 py-1.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-full transition-all text-xs font-medium"
+            title="Reset View"
+          >
+            <span class="material-symbols-outlined text-sm">restart_alt</span>
+            <span>Reset</span>
+          </button>
+          <div class="w-px h-4 bg-white/10 mx-1"></div>
+          <button
+            class="flex items-center gap-2 px-3 py-1.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-full transition-all text-xs font-medium"
+            title="Save Configuration"
+          >
+            <span class="material-symbols-outlined text-sm">save</span>
+            <span>Save</span>
+          </button>
+          <div class="w-px h-4 bg-white/10 mx-1"></div>
+          <button
+            class="flex items-center gap-2 px-4 py-1.5 bg-brand hover:bg-brand-hover text-black text-xs font-bold rounded-full shadow-[0_0_15px_rgba(0,240,144,0.3)] transition-all transform active:scale-95"
+          >
+            <span class="material-symbols-outlined text-sm font-bold">file_download</span>
+            EXPORT STL
+          </button>
+        </div>
+      </div>
+      <div class="absolute top-6 left-6 z-30 flex flex-col gap-4">
+        <div
+          class="flex bg-dark-surface/80 border border-dark-border backdrop-blur-md rounded-lg p-1 shadow-hud"
+        >
+          <button
+            class="w-8 h-8 flex items-center justify-center rounded bg-white/10 text-white shadow-sm"
+          >
+            <span class="material-symbols-outlined text-sm">view_in_ar</span>
+          </button>
+          <button
+            class="w-8 h-8 flex items-center justify-center rounded text-gray-500 hover:text-white transition-colors"
+          >
+            <span class="material-symbols-outlined text-sm">videocam</span>
+          </button>
+        </div>
+        <div
+          class="bg-dark-surface/80 border border-dark-border backdrop-blur-md rounded-lg p-2 shadow-hud flex flex-col gap-2"
+        >
+          <span
+            class="text-[9px] font-bold text-gray-500 text-center font-mono tracking-widest mb-1"
+            >AXIS</span
+          >
+          <button
+            class="group relative flex items-center justify-center w-8 h-8 rounded hover:bg-brand/10 hover:text-brand text-gray-400 transition-colors"
+            title="Rotate X"
+          >
+            <div
+              class="absolute left-0 w-0.5 h-full bg-brand scale-y-0 group-hover:scale-y-100 transition-transform origin-center"
+            ></div>
+            <span
+              class="font-mono text-[10px] font-bold absolute top-0.5 right-0.5 text-gray-600 group-hover:text-brand/50"
+              >X</span
+            >
+            <span class="material-symbols-outlined text-lg">360</span>
+          </button>
+          <button
+            class="group relative flex items-center justify-center w-8 h-8 rounded hover:bg-brand/10 hover:text-brand text-gray-400 transition-colors"
+            title="Rotate Y"
+          >
+            <div
+              class="absolute left-0 w-0.5 h-full bg-brand scale-y-0 group-hover:scale-y-100 transition-transform origin-center"
+            ></div>
+            <span
+              class="font-mono text-[10px] font-bold absolute top-0.5 right-0.5 text-gray-600 group-hover:text-brand/50"
+              >Y</span
+            >
+            <span class="material-symbols-outlined text-lg">360</span>
+          </button>
+          <button
+            class="group relative flex items-center justify-center w-8 h-8 rounded hover:bg-brand/10 hover:text-brand text-gray-400 transition-colors"
+            title="Rotate Z"
+          >
+            <div
+              class="absolute left-0 w-0.5 h-full bg-brand scale-y-0 group-hover:scale-y-100 transition-transform origin-center"
+            ></div>
+            <span
+              class="font-mono text-[10px] font-bold absolute top-0.5 right-0.5 text-gray-600 group-hover:text-brand/50"
+              >Z</span
+            >
+            <span class="material-symbols-outlined text-lg">360</span>
+          </button>
+        </div>
+      </div>
+      <div
+        class="absolute bottom-16 left-1/2 transform -translate-x-1/2 text-center pointer-events-none"
+      >
+        <p class="text-brand/80 text-xs font-mono tracking-[0.2em] font-bold mb-1">
+          INTERACTIVE CANVAS
+        </p>
+        <p class="text-gray-600 text-[10px] font-mono">DRAG ITEMS FROM SIDEBAR TO CONFIGURE</p>
+      </div>
+      <div
+        class="absolute bottom-0 left-0 w-full bg-dark-surface/90 backdrop-blur border-t border-dark-border px-6 py-2 flex items-center justify-between text-[10px] text-gray-500 font-mono z-30"
+      >
+        <div class="flex gap-4">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+            <span>STATUS: <span class="text-gray-300">READY</span></span>
+          </div>
+          <div>CAM: <span class="text-brand">PERSPECTIVE</span></div>
+        </div>
+        <div class="flex gap-6">
+          <span>GRID: <span class="text-gray-300">10mm</span></span>
+          <span class="opacity-30">|</span>
+          <span>X: <span class="text-gray-300" id="x-coordinate">0.00</span></span>
+          <span>Y: <span class="text-gray-300" id="y-coordinate">0.00</span></span>
+          <span>Z: <span class="text-gray-300" id="z-coordinate">0.00</span></span>
+        </div>
+      </div>
+
+      <div id="viewer"></div>
+    </main>
+
+    <!--<div id="app">
+      <div id="sidebar">
+        <h1>Homeracker Configurator</h1>
+        <div id="library"></div>
+      </div>
+      <div id="viewer"></div>
     </div>
-    <div id="viewer"></div>
-  </div>
 
-  <div class="controls">
-    <button id="resetView">Reset View</button>
-    <button id="saveConfig">Save Configuration</button>
-    <button id="exportSTL">Export STL</button>
-  </div>
+    <div class="controls">
+      <button id="resetView">Reset View</button>
+      <button id="saveConfig">Save Configuration</button>
+      <button id="exportSTL">Export STL</button>
+    </div>
 
-  <div class="body-controls">
-    <button id="rotateZ">Rotate Z</button>
-    <button id="rotateY">Rotate Y</button>
-    <button id="rotateX">Rotate X</button>
-  </div>
+    <div class="body-controls">
+      <button id="rotateZ">Rotate Z</button>
+      <button id="rotateY">Rotate Y</button>
+      <button id="rotateX">Rotate X</button>
+    </div>-->
 
-  <div class="loading-modal" id="loadingModal" style="display: none">
-    <div class="loading-spinner"></div>
-    <p>Generating Model...</p>
-  </div>
+    <div class="loading-modal" id="loadingModal" style="display: none">
+      <div class="loading-spinner"></div>
+      <p>Generating Model...</p>
+    </div>
 
-  <script type="importmap">
+    <script type="importmap">
       {
         "imports": {
           "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
@@ -229,7 +671,6 @@
         }
       }
     </script>
-  <script type="module" src="src/main.js"></script>
-</body>
-
+    <script type="module" src="src/main.js"></script>
+  </body>
 </html>

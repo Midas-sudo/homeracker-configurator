@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Homeracker Configurator Redesign</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+    @layer utilities {
+        .text-shadow {
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
+        }
+    }
+</style>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#2dd4bf", // Teal-400
+                    primary_hover: "#14b8a6", // Teal-500
+                    secondary: "#0f172a", // Slate-900
+                    surface: "#1e293b", // Slate-800
+                    surface_highlight: "#334155", // Slate-700
+                    dark_bg: "#020617", // Slate-950
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                    mono: ["JetBrains Mono", "monospace"],
+                },
+                backgroundImage: {
+                    'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #475569;
+    }
+    .bg-grid-pattern {
+        background-image: 
+            linear-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+    .perspective-grid {
+        transform: perspective(1000px) rotateX(60deg) scale(2);
+        transform-origin: center 80%;
+        opacity: 0.3;
+        pointer-events: none;
+        mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 80%);
+    }
+</style>
+</head>
+<body class="bg-dark_bg text-slate-300 font-sans h-screen flex overflow-hidden selection:bg-primary/30 selection:text-white">
+<aside class="w-80 flex-shrink-0 bg-[#0f172a] border-r border-slate-800 flex flex-col h-full shadow-2xl z-20 relative">
+<div class="p-6 border-b border-slate-800 bg-[#0f172a]/95 backdrop-blur-sm sticky top-0 z-10">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-teal-600 flex items-center justify-center text-slate-900 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">view_in_ar</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-white">Homeracker</h1>
+</div>
+<p class="text-[10px] text-primary font-mono font-bold tracking-[0.2em] pl-11 opacity-80">CONFIGURATOR V.03</p>
+</div>
+<div class="flex-1 overflow-y-auto px-4 py-6 space-y-8">
+<section class="space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">architecture</span>
+<h2 class="text-xs font-bold text-white uppercase tracking-wider">Dynamic Supports</h2>
+</div>
+<div class="bg-slate-800/40 rounded-xl border border-slate-700/50 p-4 space-y-4 shadow-sm backdrop-blur-sm">
+<div class="space-y-1.5">
+<label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Size (U)</label>
+<div class="relative group">
+<input class="w-full bg-[#020617] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-600 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all font-mono" type="number" value="3"/>
+<span class="absolute right-3 top-2 text-slate-600 text-xs font-mono pointer-events-none group-focus-within:text-primary transition-colors">UNITS</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1">
+<label class="text-sm text-slate-300 flex items-center gap-2 cursor-pointer select-none group">
+<span class="material-symbols-outlined text-slate-500 text-sm group-hover:text-primary transition-colors">settings_input_component</span>
+                        Include X Holes
+                    </label>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary hover:bg-slate-600 transition-colors"></div>
+</label>
+</div>
+<div class="group relative bg-[#020617]/50 hover:bg-[#020617] border border-dashed border-slate-600 hover:border-primary rounded-lg p-3 cursor-grab active:cursor-grabbing transition-all duration-200 text-center">
+<div class="flex items-center justify-center gap-2 text-xs font-bold text-slate-400 group-hover:text-primary transition-colors uppercase tracking-wide">
+<span class="material-symbols-outlined text-lg">drag_pan</span>
+                        Drag to add
+                    </div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">hub</span>
+<h2 class="text-xs font-bold text-white uppercase tracking-wider">Dynamic Connectors</h2>
+</div>
+<div class="bg-slate-800/40 rounded-xl border border-slate-700/50 p-4 space-y-5 shadow-sm backdrop-blur-sm">
+<div>
+<div class="flex justify-between items-center mb-3">
+<label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Directions</label>
+<button class="text-[10px] uppercase text-primary hover:text-white transition-colors font-bold tracking-wider">Flip F/B</button>
+</div>
+<div class="grid grid-cols-3 gap-1.5 w-full max-w-[160px] mx-auto">
+<div></div>
+<button class="aspect-square bg-slate-700 hover:bg-primary hover:text-[#020617] rounded-md text-[10px] font-bold transition-all border border-slate-600 hover:border-primary text-slate-300 shadow-sm">TOP</button>
+<div></div>
+<button class="aspect-square bg-slate-700 hover:bg-primary hover:text-[#020617] rounded-md text-[10px] font-bold transition-all border border-slate-600 hover:border-primary text-slate-300 shadow-sm">LFT</button>
+<div class="aspect-square bg-primary/10 rounded-md border border-primary/30 flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/20 animate-pulse"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_8px_rgba(45,212,191,1)] z-10"></div>
+</div>
+<button class="aspect-square bg-slate-700 hover:bg-primary hover:text-[#020617] rounded-md text-[10px] font-bold transition-all border border-slate-600 hover:border-primary text-slate-300 shadow-sm">RGT</button>
+<div></div>
+<button class="aspect-square bg-primary text-[#020617] shadow-lg shadow-primary/20 rounded-md text-[10px] font-bold transition-transform hover:scale-105 border border-primary">BTM</button>
+<div></div>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-700/50">
+<label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1">
+                        Pull-Through
+                        <span class="material-symbols-outlined text-slate-500 text-[14px] cursor-help">help</span>
+</label>
+<div class="flex gap-2">
+<label class="flex-1 flex items-center justify-center gap-2 p-2 rounded-lg bg-[#020617] border border-slate-700 cursor-pointer hover:border-primary/50 transition-colors group">
+<input class="rounded-sm text-primary focus:ring-offset-0 focus:ring-0 bg-slate-800 border-slate-600" type="checkbox"/>
+<span class="text-xs font-mono font-bold text-slate-400 group-hover:text-white">X</span>
+</label>
+<label class="flex-1 flex items-center justify-center gap-2 p-2 rounded-lg bg-[#020617] border border-slate-700 cursor-pointer hover:border-primary/50 transition-colors group">
+<input class="rounded-sm text-primary focus:ring-offset-0 focus:ring-0 bg-slate-800 border-slate-600" type="checkbox"/>
+<span class="text-xs font-mono font-bold text-slate-400 group-hover:text-white">Y</span>
+</label>
+<label class="flex-1 flex items-center justify-center gap-2 p-2 rounded-lg bg-[#020617] border border-slate-700 cursor-pointer hover:border-primary/50 transition-colors group">
+<input class="rounded-sm text-primary focus:ring-offset-0 focus:ring-0 bg-slate-800 border-slate-600" type="checkbox"/>
+<span class="text-xs font-mono font-bold text-slate-400 group-hover:text-white">Z</span>
+</label>
+</div>
+</div>
+<div class="group relative bg-[#020617]/50 hover:bg-[#020617] border border-dashed border-slate-600 hover:border-primary rounded-lg p-3 cursor-grab active:cursor-grabbing transition-all duration-200 text-center">
+<div class="flex items-center justify-center gap-2 text-xs font-bold text-slate-400 group-hover:text-primary transition-colors uppercase tracking-wide">
+<span class="material-symbols-outlined text-lg">drag_pan</span>
+                        Drag Connector
+                    </div>
+</div>
+</div>
+</section>
+<div class="pt-4 border-t border-slate-800 space-y-6">
+<div class="space-y-2">
+<h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center justify-between">
+                    Active Supports
+                    <span class="bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[9px]">1</span>
+</h3>
+<div class="group flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50 border border-slate-800 hover:border-primary/30 hover:bg-slate-800 transition-all cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 rounded-full bg-primary/50 group-hover:bg-primary transition-colors"></div>
+<div>
+<div class="text-xs font-medium text-slate-200">Rail System</div>
+<div class="text-[10px] text-slate-500 font-mono">20 Hole • 3U</div>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/10 hover:text-red-400 rounded transition-all text-slate-500">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+</div>
+<div class="space-y-2">
+<h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center justify-between">
+                    Active Connectors
+                    <span class="bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[9px]">2</span>
+</h3>
+<div class="group flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50 border border-slate-800 hover:border-blue-400/30 hover:bg-slate-800 transition-all cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 rounded-full bg-blue-400/50 group-hover:bg-blue-400 transition-colors"></div>
+<div>
+<div class="text-xs font-medium text-slate-200">Conn. 2D 4-Way</div>
+<div class="text-[10px] text-slate-500 font-mono">TOP • BTM • LFT • RGT</div>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/10 hover:text-red-400 rounded transition-all text-slate-500">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+<div class="group flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50 border border-slate-800 hover:border-blue-400/30 hover:bg-slate-800 transition-all cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 rounded-full bg-blue-400/50 group-hover:bg-blue-400 transition-colors"></div>
+<div>
+<div class="text-xs font-medium text-slate-200">Conn. 3D 3-Way</div>
+<div class="text-[10px] text-slate-500 font-mono">TOP • BTM • FRONT</div>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/10 hover:text-red-400 rounded transition-all text-slate-500">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 relative bg-[#020617] overflow-hidden flex flex-col">
+<div class="absolute top-6 right-6 z-20">
+<div class="flex items-center p-1.5 bg-[#0f172a]/80 backdrop-blur-md border border-slate-700/50 rounded-xl shadow-2xl">
+<button class="flex items-center gap-2 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition-all text-xs font-medium group">
+<span class="material-symbols-outlined text-lg group-hover:rotate-180 transition-transform duration-500">restart_alt</span>
+                Reset
+            </button>
+<div class="w-px h-6 bg-slate-700 mx-1"></div>
+<button class="flex items-center gap-2 px-3 py-2 text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition-all text-xs font-medium">
+<span class="material-symbols-outlined text-lg">save</span>
+                Save
+            </button>
+<div class="w-px h-6 bg-slate-700 mx-1"></div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-[#020617] text-xs font-bold rounded-lg shadow-lg shadow-primary/20 hover:bg-primary_hover hover:scale-105 transition-all ml-1">
+<span class="material-symbols-outlined text-lg">download</span>
+                Export STL
+            </button>
+</div>
+</div>
+<div class="absolute top-6 left-6 z-20 flex flex-col gap-4">
+<div class="flex flex-col bg-[#0f172a]/80 backdrop-blur-md border border-slate-700/50 rounded-xl shadow-2xl overflow-hidden">
+<button class="p-3 hover:bg-primary/10 hover:text-primary text-slate-400 transition-colors border-b border-slate-700/50 group relative" title="Rotate X">
+<span class="font-mono text-[10px] font-bold absolute top-1 left-1 opacity-50">X</span>
+<span class="material-symbols-outlined text-xl">360</span>
+</button>
+<button class="p-3 hover:bg-primary/10 hover:text-primary text-slate-400 transition-colors border-b border-slate-700/50 group relative" title="Rotate Y">
+<span class="font-mono text-[10px] font-bold absolute top-1 left-1 opacity-50">Y</span>
+<span class="material-symbols-outlined text-xl group-hover:rotate-90 transition-transform">360</span>
+</button>
+<button class="p-3 hover:bg-primary/10 hover:text-primary text-slate-400 transition-colors group relative" title="Rotate Z">
+<span class="font-mono text-[10px] font-bold absolute top-1 left-1 opacity-50">Z</span>
+<span class="material-symbols-outlined text-xl group-hover:-rotate-90 transition-transform">360</span>
+</button>
+</div>
+<div class="flex flex-col bg-[#0f172a]/80 backdrop-blur-md border border-slate-700/50 rounded-xl shadow-2xl overflow-hidden">
+<button class="p-3 hover:bg-white/10 hover:text-white text-slate-400 transition-colors" title="Toggle Mode">
+<span class="material-symbols-outlined text-xl">contrast</span>
+</button>
+</div>
+</div>
+<div class="w-full h-full relative flex items-center justify-center bg-grid-pattern overflow-hidden">
+<div class="absolute inset-0 bg-gradient-radial from-[#1e293b] via-[#020617] to-[#020617] opacity-60"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#020617]/20 to-[#020617] pointer-events-none"></div>
+<div class="relative w-full h-full pointer-events-none perspective-grid">
+<div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+</div>
+<div class="relative pointer-events-none z-10 transform hover:scale-105 transition-transform duration-700 ease-out">
+<div class="absolute bottom-0 left-1/2 w-[2px] h-32 bg-gradient-to-t from-blue-500 to-transparent origin-bottom -translate-x-1/2 -translate-y-[2px]"></div>
+<div class="absolute bottom-[2px] left-1/2 w-32 h-[2px] bg-gradient-to-r from-red-500 to-transparent origin-left transform rotate-[-30deg]"></div>
+<div class="absolute bottom-[2px] left-1/2 w-32 h-[2px] bg-gradient-to-r from-green-500 to-transparent origin-left transform rotate-[210deg]"></div>
+<div class="w-3 h-3 bg-white rounded-full shadow-[0_0_15px_rgba(255,255,255,0.8)] relative z-20">
+<div class="absolute inset-0 rounded-full bg-white animate-ping opacity-20"></div>
+</div>
+<div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-primary/20 bg-primary/5 backdrop-blur-sm rounded-lg rotate-12 flex items-center justify-center">
+<span class="text-primary/20 font-mono text-4xl font-bold">3D</span>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 text-slate-500 text-xs font-mono tracking-[0.2em] opacity-80 pointer-events-none uppercase bg-[#0f172a]/50 px-4 py-2 rounded-full border border-slate-700/50 backdrop-blur-sm">
+            Drag items to configure
+        </div>
+</div>
+<div class="bg-[#0f172a] border-t border-slate-800 px-6 py-2 flex items-center justify-between text-[10px] text-slate-500 font-mono z-20 select-none">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> READY</span>
+<span>|</span>
+<span>CAM: <span class="text-primary">PERSPECTIVE</span></span>
+<span>|</span>
+<span>GRID: <span class="text-slate-300">10mm</span></span>
+</div>
+<div class="flex gap-4 opacity-70">
+<span>X: <span class="text-slate-300">0.00</span></span>
+<span>Y: <span class="text-slate-300">0.00</span></span>
+<span>Z: <span class="text-slate-300">0.00</span></span>
+</div>
+</div>
+</main>
+
+</body></html>

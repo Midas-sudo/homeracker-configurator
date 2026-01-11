@@ -24,7 +24,7 @@ function openDB() {
   return dbPromise;
 }
 
-export async function saveSTL(key, uint8Array) {
+export async function saveSTL(key, uint8Array, imgUint8Array) {
   const db = await openDB();
 
   return new Promise((resolve, reject) => {
@@ -32,6 +32,7 @@ export async function saveSTL(key, uint8Array) {
     const store = tx.objectStore(STORE_NAME);
 
     store.put(uint8Array, key);
+    store.put(imgUint8Array, key + "-img");
 
     tx.oncomplete = () => resolve(true);
     tx.onerror = () => reject(tx.error);

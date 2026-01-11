@@ -1,6 +1,6 @@
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { DragControls } from "three/addons/controls/DragControls.js";
-import { AnchorSystem } from '../models/AnchorSystem.js';
+import { AnchorSystem } from "../models/AnchorSystem.js";
 
 export class ControlsManager {
   constructor(camera, renderer) {
@@ -9,7 +9,7 @@ export class ControlsManager {
     this.models = [];
     this.dragControls = null;
     this.anchorSystem = new AnchorSystem();
-    
+
     this.init();
   }
 
@@ -17,6 +17,17 @@ export class ControlsManager {
     // Orbit controls
     this.orbitControls = new OrbitControls(this.camera, this.renderer.domElement);
     this.orbitControls.enableDamping = true;
+
+    const x_coord = document.getElementById("x-coordinate");
+    const y_coord = document.getElementById("y-coordinate");
+    const z_coord = document.getElementById("z-coordinate");
+
+    this.orbitControls.addEventListener("change", () => {
+      const pos = this.camera.position;
+      x_coord.textContent = pos.x.toFixed(2);
+      y_coord.textContent = pos.y.toFixed(2);
+      z_coord.textContent = pos.z.toFixed(2);
+    });
   }
 
   setModels(models) {

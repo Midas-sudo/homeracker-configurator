@@ -115,4 +115,8 @@ export class ModelLibrary {
   getModelById(id) {
     return this.models.find((model) => model.id === id);
   }
+
+  getModelsByCategory(category) {
+    return this.models.filter((model) => model.category === category);
+  }
 }

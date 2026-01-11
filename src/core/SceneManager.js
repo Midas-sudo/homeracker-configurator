@@ -13,7 +13,7 @@ export class SceneManager {
   init() {
     // Scene setup
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x2d2d2d);
+    this.scene.background = new THREE.Color(0x050505);
 
     // Axes helper
     const axes = new THREE.AxesHelper(100);
