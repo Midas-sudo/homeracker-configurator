@@ -241,6 +241,8 @@ export class LibraryPanel {
 
   setupSupportEvents() {
     const item = document.getElementById("support-item");
+    const increaseButton = document.getElementById("increase-support-size");
+    const decreaseButton = document.getElementById("decrease-support-size");
     const sizeInput = document.getElementById("support-size-input");
     const xHolesInput = document.getElementById("x-holes-checkbox");
 
@@ -255,6 +257,18 @@ export class LibraryPanel {
       };
       const model = { ...models[0], modelFunction: modelFunction, options: options };
       e.dataTransfer.setData("model", JSON.stringify(model));
+    });
+
+    increaseButton.addEventListener("click", () => {
+      let currentSize = parseInt(sizeInput.value);
+      if (isNaN(currentSize)) currentSize = 1;
+      sizeInput.value = currentSize + 1;
+    });
+    
+    decreaseButton.addEventListener("click", () => {
+      let currentSize = parseInt(sizeInput.value);
+      if (isNaN(currentSize) || currentSize <= 1) return;
+      sizeInput.value = currentSize - 1;
     });
   }
 
