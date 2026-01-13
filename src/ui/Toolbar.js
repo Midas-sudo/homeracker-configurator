@@ -17,22 +17,25 @@ export class Toolbar {
     // document.getElementById("exportSTL").addEventListener("click", () => {
     //     this.configurator.exportAsSTL();
     // });
-    // document.getElementById("rotateZ").addEventListener("click", () => {
-    //     if (this.configurator.selectionManager.selectedObject) {
-    //         this.configurator.selectionManager.selectedObject.rotation.z += Math.PI / 2;
-    //     }
-    // });
-    // // Rotate Y
-    // document.getElementById("rotateY").addEventListener("click", () => {
-    //     if (this.configurator.selectionManager.selectedObject) {
-    //         this.configurator.selectionManager.selectedObject.rotation.y += Math.PI / 2;
-    //     }
-    // });
-    // // Rotate X
-    // document.getElementById("rotateX").addEventListener("click", () => {
-    //     if (this.configurator.selectionManager.selectedObject) {
-    //         this.configurator.selectionManager.selectedObject.rotation.x += Math.PI / 2;
-    //     }
-    // });
+    // Rotate Z
+    document.getElementById("rotateZ").addEventListener("click", () => {
+      if (this.configurator.selectionManager.selectedObject) {
+        this.configurator.selectionManager.selectedObject.rotation.z += Math.PI / 2;
+      }
+    });
+    // Rotate Y
+    document.getElementById("rotateY").addEventListener("click", () => {
+      if (this.configurator.selectionManager.selectedObject) {
+        this.configurator.selectionManager.selectedObject.rotation.y += Math.PI / 2;
+      }
+    });
+    // Rotate X
+    document.getElementById("rotateX").addEventListener("click", () => {
+      if (this.configurator.selectionManager.selectedObject) {
+        this.configurator.selectionManager.selectedObject.rotation.x += Math.PI / 2;
+      }
+    });
+
+    
   }
 }

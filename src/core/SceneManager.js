@@ -6,7 +6,7 @@ export class SceneManager {
     this.camera = null;
     this.renderer = null;
     this.gridSize = 45;
-    
+
     this.init();
   }
 
@@ -21,12 +21,7 @@ export class SceneManager {
     this.scene.add(axes);
 
     // Camera
-    this.camera = new THREE.PerspectiveCamera(
-      75,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
+    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.camera.position.set(120, 120, 120);
 
     // Renderer

@@ -1,3 +1,5 @@
+import * as THREE from "three";
+
 export class InputBindings {
   constructor(configurator) {
     this.configurator = configurator;
@@ -41,10 +43,11 @@ export class InputBindings {
 
     // Scroll to move selected
     renderer.domElement.addEventListener("wheel", (event) => {
-      const selected = this.configurator.selectedObject;
+      const selected = this.configurator.selectionManager.selectedObject;
       const controls = this.configurator.controls;
-      
+
       if (selected && !controls.enabled) {
+        console.log("Scrolling to move selected object");
         event.preventDefault();
         
         const cameraDirection = new THREE.Vector3();
