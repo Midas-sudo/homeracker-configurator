@@ -6,14 +6,14 @@ export class SceneManager {
     this.camera = null;
     this.renderer = null;
     this.gridSize = 45;
-    
+
     this.init();
   }
 
   init() {
     // Scene setup
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x2d2d2d);
+    this.scene.background = new THREE.Color(0x050505);
 
     // Axes helper
     const axes = new THREE.AxesHelper(100);
@@ -21,12 +21,7 @@ export class SceneManager {
     this.scene.add(axes);
 
     // Camera
-    this.camera = new THREE.PerspectiveCamera(
-      75,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
+    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.camera.position.set(120, 120, 120);
 
     // Renderer
